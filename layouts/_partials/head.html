@@ -1,0 +1,27 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := site.Params.labName }}
+{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Params.labName }}{{ end }}
+<title>{{ $title }}</title>
+{{- with .Description }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- if site.Params.canonicalBase }}
+<link rel="canonical" href="{{ strings.TrimSuffix "/" site.Params.canonicalBase }}{{ .RelPermalink }}">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex">
+{{- end }}
+{{- $farsi := cond (eq site.Params.farsiFont "plex-arabic") "ibm-plex-sans-arabic-arabic-400-normal.woff2" "vazirmatn-arabic-400-normal.woff2" }}
+{{- if eq site.Language.Lang "fa" }}
+<link rel="preload" href="{{ printf "fonts/%s" $farsi | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/main.css" . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<link rel="icon" href="{{ "img/iust-logo.svg" | relURL }}" type="image/svg+xml">

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="prose">
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time></p>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,0 +1,9 @@
+{{- /* Dated list of news items. Input: page collection. */ -}}
+<ol class="news">
+  {{- range . }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </li>
+  {{- end }}
+</ol>

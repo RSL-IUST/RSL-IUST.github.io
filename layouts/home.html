@@ -1,0 +1,37 @@
+{{ define "main" }}
+<section class="intro">
+  <div class="intro-text">
+    <h1>{{ site.Params.labName }}</h1>
+    {{ .Content }}
+  </div>
+  {{- /* image: path of a page bundle + file name, e.g. /research/lenna-mobile-robot + lmr-one-revised.jpg */ -}}
+  {{- $img := false }}
+  {{- with site.GetPage (.Params.imagePage | default "") }}{{ $img = .Resources.Get ($.Params.image | default "") }}{{ end }}
+  {{- with $img }}
+  <figure class="intro-image">
+    {{ partial "img.html" (dict "res" . "alt" $.Params.imageAlt "eager" true "sizes" "(min-width: 72rem) 40rem, 100vw") }}
+    {{- with $.Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{- end }}
+</section>
+
+{{- with site.GetPage "/research" }}
+<section class="block">
+  <div class="block-head">
+    <h2>{{ T "projects" }}</h2>
+    <a href="{{ .RelPermalink }}">{{ T "allProjects" }}</a>
+  </div>
+  {{ partial "tiles.html" .Pages.ByWeight }}
+</section>
+{{- end }}
+
+{{- with site.GetPage "/news" }}
+<section class="block">
+  <div class="block-head">
+    <h2>{{ T "latestNews" }}</h2>
+    <a href="{{ .RelPermalink }}">{{ T "allNews" }}</a>
+  </div>
+  {{ partial "news-list.html" (first 5 .Pages.ByDate.Reverse) }}
+</section>
+{{- end }}
+{{ end }}

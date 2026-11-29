@@ -1,0 +1,15 @@
+{{- /*
+  Numbered figure from the page bundle.
+  Usage: {{< figure src="exploded.svg" caption="..." alt="..." source="https://..." >}}
+  Numbering restarts on every page.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $r := .Page.Resources.Get $src -}}
+{{- if not $r -}}{{- errorf "figure: %q not found in bundle of %s" $src .Page.File.Path -}}{{- end -}}
+{{- .Page.Store.Add "figureCount" 1 -}}
+{{- $n := .Page.Store.Get "figureCount" -}}
+{{- $num := cond (eq site.Language.Lang "fa") (partial "fa-digits.html" $n) (string $n) -}}
+<figure class="fig" id="fig-{{ $n }}">
+  {{ partial "img.html" (dict "res" $r "alt" (.Get "alt" | default (.Get "caption"))) }}
+  <figcaption><span class="fig-num">{{ T "figure" }} {{ $num }}.</span> {{ .Get "caption" | markdownify }}{{ with .Get "source" }} <a class="fig-src" href="{{ . }}" rel="noopener">{{ T "source" }}</a>{{ end }}</figcaption>
+</figure>

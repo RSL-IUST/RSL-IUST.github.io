@@ -1,0 +1,18 @@
+# Publications. Add an entry with only `doi:` (and optional links), then run:
+#   python scripts/fetch_dois.py
+# The script fills in authors, title, venue, year and pages from doi.org.
+# Fetched text can be corrected by hand; the script never overwrites filled fields.
+# Entries without a DOI: fill every field by hand. Set `lang: fa` for Farsi papers.
+- doi: 10.1109/ICEE67339.2025.11213761
+  links:
+    code: https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE
+    project: /research/lenna-mobile-robot
+  authors:
+  - Erfan Riazati
+  - Arian Hajizadeh
+  - Seyed Majid Esmaeilzadeh
+  title: Design and Implementation of a Modular ROS-Based Mobile Robot with Hierarchical Control
+  venue: 2025 33rd International Conference on Electrical Engineering (ICEE)
+  year: 2025
+  pages: 1038–1043
+  date: '2025-05-13'

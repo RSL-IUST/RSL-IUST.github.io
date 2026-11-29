@@ -1,0 +1,27 @@
+{{- /*
+  People page. Reads data/people.yaml. Not linked or built until content/people/ exists.
+  Each entry: name_fa, name_en, role_fa, role_en, photo (path under static/), alumni (bool).
+*/ -}}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{- $fa := eq site.Language.Lang "fa" }}
+{{- $all := hugo.Data.people | default slice }}
+{{- range slice false true }}
+{{- $alum := . }}
+{{- $group := where $all "alumni" (cond $alum true false) }}
+{{- with $group }}
+<section class="block">
+  {{- if $alum }}<h2>{{ cond $fa "دانش‌آموختگان" "Alumni" }}</h2>{{ end }}
+  <ul class="people">
+    {{- range . }}
+    <li>
+      {{- with .photo }}<img src="{{ . | relURL }}" alt="" width="240" height="300" loading="lazy">{{ end }}
+      <span class="person-name">{{ cond $fa .name_fa .name_en }}</span>
+      <span class="person-role">{{ cond $fa .role_fa .role_en }}</span>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+{{ end }}

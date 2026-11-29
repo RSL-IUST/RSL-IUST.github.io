@@ -1,0 +1,11 @@
+# Build output
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Private operations notes: never in this public repository
+MAINTAINING.md
+
+# Local tool settings
+.vscode/
+__pycache__/

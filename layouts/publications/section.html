@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- $pubs := hugo.Data.publications | default slice }}
+{{- $years := slice }}
+{{- range $pubs }}{{ $years = $years | append .year }}{{ end }}
+{{- range $years | uniq | sort | collections.Reverse }}
+{{- $y := . }}
+<section class="block">
+  <h2 class="year">{{ cond (eq site.Language.Lang "fa") (partial "fa-digits.html" $y) $y }}</h2>
+  <ol class="pubs">
+    {{- range where $pubs "year" $y }}
+    {{ partial "pub.html" . }}
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+{{ end }}

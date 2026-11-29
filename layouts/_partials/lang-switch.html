@@ -1,0 +1,8 @@
+{{- /* Links to the translation of the current page; hidden when none exists. */ -}}
+{{- with .Translations }}
+<ul class="lang" aria-label="{{ T "language" }}">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

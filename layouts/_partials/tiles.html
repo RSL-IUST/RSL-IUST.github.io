@@ -1,0 +1,16 @@
+{{- /* Grid of project tiles: photo + title. Input: page collection. */ -}}
+<ul class="tiles">
+  {{- range . }}
+  <li class="tile">
+    <a href="{{ .RelPermalink }}">
+      <span class="tile-img">
+      {{- with .Resources.Get (.Params.cover | default "") }}
+        {{ partial "img.html" (dict "res" . "alt" "" "sizes" "(min-width: 72rem) 23rem, (min-width: 40rem) 50vw, 100vw") }}
+      {{- end }}
+      </span>
+      <span class="tile-title">{{ .Title }}</span>
+    </a>
+    {{- with .Params.summary }}<p class="tile-text">{{ . }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ul>

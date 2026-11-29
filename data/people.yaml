@@ -1,0 +1,10 @@
+# Lab members. Empty until names, roles and photos are provided.
+# The People page is not built until content/people/_index.fa.md and _index.en.md exist.
+# Entry format:
+# - name_fa: ""
+#   name_en: ""
+#   role_fa: ""
+#   role_en: ""
+#   photo: "img/people/<file>.jpg"   # 4:5 portrait, under static/
+#   alumni: false
+[]

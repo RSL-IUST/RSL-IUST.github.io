@@ -1,0 +1,17 @@
+{{- /* One publication entry from data/publications.yaml. Shown in its own language and direction. */ -}}
+{{- $lang := .lang | default "en" -}}
+<li class="pub" lang="{{ $lang }}" dir="{{ cond (eq $lang "fa") "rtl" "ltr" }}">
+  <span class="pub-authors">{{ delimit .authors ", " }}</span>.
+  <span class="pub-title">{{ .title }}</span>.
+  {{- with .venue }} <span class="pub-venue">{{ . }}</span>{{ end }}
+  {{- with .pages }}, pp. {{ . }}{{ end }}
+  {{- with .year }}, {{ . }}{{ end }}.
+  <span class="pub-links">
+    {{- with .doi }}<a class="mono" href="https://doi.org/{{ . }}" rel="noopener">doi:{{ . }}</a>{{ end }}
+    {{- with .links }}
+      {{- with .code }} <a href="{{ . }}" rel="noopener">{{ T "code" }}</a>{{ end }}
+      {{- with .video }} <a href="{{ . }}" rel="noopener">{{ T "video" }}</a>{{ end }}
+      {{- with .project }}{{ with site.GetPage . }} <a href="{{ .RelPermalink }}">{{ T "project" }}</a>{{ end }}{{ end }}
+    {{- end }}
+  </span>
+</li>

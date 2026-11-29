@@ -1,0 +1,29 @@
+{{- /*
+  Responsive image.
+  Params (dict): res (image resource, required), alt (string), sizes (string), eager (bool), class (string)
+  Raster images: WebP srcset with JPEG fallback, 480/960/1600/2400 px, never upscaled.
+  SVG: served as is.
+*/ -}}
+{{- $r := .res -}}
+{{- $alt := .alt | default "" -}}
+{{- $sizes := .sizes | default "(min-width: 72rem) 72rem, 100vw" -}}
+{{- $loading := cond (.eager | default false) "eager" "lazy" -}}
+{{- if eq $r.MediaType.SubType "svg" -}}
+<img src="{{ $r.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with .class }} class="{{ . }}"{{ end }}>
+{{- else -}}
+  {{- $widths := slice -}}
+  {{- range slice 480 960 1600 2400 -}}{{- if le . $r.Width -}}{{- $widths = $widths | append . -}}{{- end -}}{{- end -}}
+  {{- if not $widths -}}{{- $widths = slice $r.Width -}}{{- end -}}
+  {{- $webp := slice -}}{{- $jpg := slice -}}
+  {{- range $widths -}}
+    {{- $w := $r.Resize (printf "%dx webp" .) -}}
+    {{- $webp = $webp | append (printf "%s %dw" $w.RelPermalink .) -}}
+    {{- $j := $r.Resize (printf "%dx jpg" .) -}}
+    {{- $jpg = $jpg | append (printf "%s %dw" $j.RelPermalink .) -}}
+  {{- end -}}
+  {{- $fallback := $r.Resize (printf "%dx jpg" (index $widths (sub (len $widths) 1))) -}}
+<picture>
+  <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $jpg ", " }}" sizes="{{ $sizes }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with .class }} class="{{ . }}"{{ end }}>
+</picture>
+{{- end -}}

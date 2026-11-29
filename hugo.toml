@@ -1,0 +1,87 @@
+baseURL = "https://rsl-iust.github.io/"
+title = "RSL-IUST"
+defaultContentLanguage = "fa"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  githubOrg = "https://github.com/RSL-IUST"
+  # Set when the university subdomain exists; pages then point search engines there.
+  canonicalBase = ""
+  # Farsi typeface under test: "vazirmatn" or "plex-arabic" (see PLAN.md section 6).
+  farsiFont = "vazirmatn"
+
+[languages]
+  [languages.fa]
+    locale = "fa-IR"
+    label = "فارسی"
+    direction = "rtl"
+    title = "آزمایشگاه تحقیقاتی رباتیک و سامانه‌های فضایی"
+    weight = 1
+    [languages.fa.params]
+      labName = "آزمایشگاه تحقیقاتی رباتیک و سامانه‌های فضایی"
+      university = "دانشگاه علم و صنعت ایران"
+    [[languages.fa.menus.main]]
+      name = "پژوهش"
+      pageRef = "/research"
+      weight = 10
+    [[languages.fa.menus.main]]
+      name = "انتشارات"
+      pageRef = "/publications"
+      weight = 20
+    [[languages.fa.menus.main]]
+      name = "اخبار"
+      pageRef = "/news"
+      weight = 30
+    [[languages.fa.menus.main]]
+      name = "تماس"
+      pageRef = "/contact"
+      weight = 40
+    [[languages.fa.menus.main]]
+      name = "GitHub"
+      url = "https://github.com/RSL-IUST"
+      weight = 50
+
+  [languages.en]
+    locale = "en"
+    label = "English"
+    direction = "ltr"
+    title = "RSL"
+    weight = 2
+    [languages.en.params]
+      labName = "RSL"
+      university = "Iran University of Science and Technology"
+    [[languages.en.menus.main]]
+      name = "Research"
+      pageRef = "/research"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Publications"
+      pageRef = "/publications"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "News"
+      pageRef = "/news"
+      weight = 30
+    [[languages.en.menus.main]]
+      name = "Contact"
+      pageRef = "/contact"
+      weight = 40
+    [[languages.en.menus.main]]
+      name = "GitHub"
+      url = "https://github.com/RSL-IUST"
+      weight = 50
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.jpeg]
+    quality = 82
+  [imaging.webp]
+    quality = 82
+
+[sitemap]
+  changeFreq = "monthly"

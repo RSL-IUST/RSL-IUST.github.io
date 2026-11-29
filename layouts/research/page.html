@@ -1,0 +1,61 @@
+{{ define "main" }}
+<article class="project">
+  <h1>{{ .Title }}</h1>
+
+  {{- if eq .Params.status "private" }}
+  <p class="note">{{ T "repoPrivate" }}</p>
+  {{- end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- with .Params.facts }}
+  <section class="block">
+    <h2>{{ T "facts" }}</h2>
+    <div class="table-scroll">
+    <table class="facts">
+      <thead><tr><th scope="col">{{ T "item" }}</th><th scope="col">{{ T "value" }}</th><th scope="col">{{ T "source" }}</th></tr></thead>
+      <tbody>
+        {{- range . }}
+        <tr>
+          <th scope="row">{{ .label }}</th>
+          <td{{ if .ltr }} dir="ltr" class="ltr"{{ end }}>{{ .value }}</td>
+          <td>{{ with .source }}<a href="{{ site.Params.githubOrg }}/{{ . }}" rel="noopener" dir="ltr">{{ . }}</a>{{ end }}</td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Params.repos }}
+  <section class="block">
+    <h2>{{ T "repositories" }}</h2>
+    <ul class="repos">
+      {{- range . }}
+      <li>
+        <a href="{{ site.Params.githubOrg }}/{{ .name }}" rel="noopener" dir="ltr">{{ .name }}</a>
+        {{- with .text }}<span class="repo-text">{{ . }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- with .Params.dois }}
+  <section class="block">
+    <h2>{{ T "publications" }}</h2>
+    <ol class="pubs">
+      {{- range . }}
+      {{- $doi := . }}
+      {{- range where hugo.Data.publications "doi" $doi }}
+      {{ partial "pub.html" . }}
+      {{- end }}
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</article>
+{{ end }}
