@@ -1,7 +1,7 @@
-# rsl-iust.github.io
+# rsrl-iust.github.io
 
-Source of the RSL website, Iran University of Science and Technology.
-Built with Hugo, published to GitHub Pages at https://rsl-iust.github.io/.
+Source of the RSRL website, Iran University of Science and Technology.
+Built with Hugo, published to GitHub Pages at https://rsrl-iust.github.io/.
 
 ## Build locally
 
