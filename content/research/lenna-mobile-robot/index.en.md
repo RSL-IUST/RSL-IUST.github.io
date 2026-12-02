@@ -36,16 +36,20 @@ Lenna Mobile Robot is a differential-drive wheeled robot for research and educat
 
 Lenna Mobile Robot ONE runs ROS 1. Lenna Mobile Robot 2 keeps the same low-level architecture and Bardia board, runs ROS 2, and carries a stereo camera module built from two IMX219-83 sensors and an ICM-20948 IMU.
 
-{{< figure src="lmr-one-revised.jpg" caption="Lenna Mobile Robot ONE, revised model." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< figure src="lmr-one-revised.jpg" caption="Lenna Mobile Robot ONE, revised model." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
 
-{{< figure src="exploded.svg" caption="Exploded view of the revised model and its components." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< model3d src="lenna.glb" poster="lenna-3d.png" caption="3D model of Lenna Mobile Robot ONE." source="https://github.com/RSRL-IUST/LMR-Simulation" >}}
 
-{{< figure src="physical-architecture.svg" caption="Physical architecture: high-level board, low-level board, sensors and actuators." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< model3d src="lenna2.glb" poster="lenna2-3d.png" caption="3D model of Lenna Mobile Robot 2." >}}
 
-{{< figure src="hierarchical-architecture.png" caption="Hierarchical control architecture. The low-level board regulates motor dynamics; the high-level board works at the velocity level." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< figure src="exploded.svg" caption="Exploded view of the revised model and its components." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
 
-{{< figure src="bardia-board.jpg" caption="Bardia low-level controller board (STM32F407VGT6)." source="https://github.com/RSL-IUST/LMR-MCU-Board" >}}
+{{< figure src="physical-architecture.svg" caption="Physical architecture: high-level board, low-level board, sensors and actuators." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
+
+{{< figure src="hierarchical-architecture.png" caption="Hierarchical control architecture. The low-level board regulates motor dynamics; the high-level board works at the velocity level." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
+
+{{< figure src="bardia-board.jpg" caption="Bardia low-level controller board (STM32F407VGT6)." source="https://github.com/RSRL-IUST/LMR-MCU-Board" >}}
 
 {{< figure src="lmr2.jpg" caption="Lenna Mobile Robot 2 with the stereo camera module." >}}
 
-{{< figure src="urdf-rviz.jpg" caption="Robot model (URDF) in RViz." source="https://github.com/RSL-IUST/LMR-Simulation" >}}
+{{< figure src="urdf-rviz.jpg" caption="Robot model (URDF) in RViz." source="https://github.com/RSRL-IUST/LMR-Simulation" >}}

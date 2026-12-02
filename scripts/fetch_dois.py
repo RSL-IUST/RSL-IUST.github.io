@@ -23,7 +23,7 @@ def fetch(doi):
         "https://doi.org/" + doi,
         headers={
             "Accept": "application/vnd.citationstyles.csl+json",
-            "User-Agent": "rsl-iust-site-doi-fetcher",
+            "User-Agent": "rsrl-iust-site-doi-fetcher",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as r:

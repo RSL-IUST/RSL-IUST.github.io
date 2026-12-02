@@ -1,0 +1,32 @@
+{{- /*
+  Numbered figure with a 3D model that loads on request.
+  Usage: {{< model3d src="lenna.glb" poster="lenna-3d.png" caption="..." source="https://..." >}}
+  Both files are in the page bundle. The model is made by the scripts in scripts/model/.
+  Until the visitor presses the button, only the poster and a very small script load
+  (js/model-button.js, added once per page by baseof.html).
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $model := .Page.Resources.Get $src -}}
+{{- $poster := .Page.Resources.Get (.Get "poster") -}}
+{{- if not (and $model $poster) -}}{{- errorf "model3d: %q or %q not found in bundle of %s" $src (.Get "poster") .Page.File.Path -}}{{- end -}}
+{{- $caption := .Get "caption" -}}
+{{- $viewer := resources.Get "js/model-viewer.js" | js.Build (dict "format" "esm" "target" "es2022" "minify" true) | fingerprint -}}
+{{- $file := $model | fingerprint -}}
+{{- /* Download size shown on the button: the model, plus the viewer at its usual gzip ratio of about 1:4. */ -}}
+{{- $mb := printf "%.1f" (div (add (len $file.Content) (div (len $viewer.Content) 4)) 1000000.0) -}}
+{{- if eq site.Language.Lang "fa" -}}{{- $mb = replace (partial "fa-digits.html" $mb) "." "٫" -}}{{- end -}}
+{{- .Page.Store.Add "figureCount" 1 -}}
+{{- $n := .Page.Store.Get "figureCount" -}}
+{{- $num := cond (eq site.Language.Lang "fa") (partial "fa-digits.html" $n) (string $n) -}}
+<figure class="fig model" id="fig-{{ $n }}">
+  <div class="model-frame" data-model="{{ $file.RelPermalink }}" data-viewer="{{ $viewer.RelPermalink }}" data-label="{{ $caption | plainify }}" data-loading="{{ T "modelLoading" }}" data-error="{{ T "modelError" }}">
+    {{ partial "img.html" (dict "res" $poster "alt" ($caption | plainify) "sizes" "(min-width: 100rem) 52rem, (min-width: 48rem) 46rem, 100vw") }}
+    <button class="button model-start" type="button" hidden>{{ T "modelStart" (dict "Size" $mb) }}</button>
+  </div>
+  <div class="model-bar" hidden>
+    <span>{{ T "modelHelp" }}</span>
+    <button class="button" type="button">{{ T "modelReset" }}</button>
+  </div>
+  <p class="model-status" role="status"></p>
+  <figcaption><span class="fig-num">{{ T "figure" }} {{ $num }}.</span> {{ $caption | markdownify }}{{ with .Get "source" }} <a class="fig-src" href="{{ . }}" rel="noopener">{{ T "source" }}</a>{{ end }}</figcaption>
+</figure>

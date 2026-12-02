@@ -1,0 +1,37 @@
+{{- /*
+  Members page. Reads data/members.yaml (format described there).
+  Three sections, instructor, active and previous, in file order. Photos live in assets/img/members/.
+*/ -}}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- $lang := site.Language.Lang }}
+{{- $all := hugo.Data.members | default slice }}
+{{- range $status := slice "instructor" "active" "previous" }}
+{{- $group := where $all "status" $status }}
+<section class="block">
+  <h2>{{ T (printf "%sMembers" $status) }}</h2>
+  {{- if $group }}
+  <ul class="members">
+    {{- range $m := $group }}
+    <li>
+      <span class="member-photo">
+      {{- with $m.photo }}
+        {{- $photo := resources.Get (printf "img/members/%s" .) }}
+        {{- if not $photo }}{{ errorf "members: photo %q not found in assets/img/members/" . }}{{ end }}
+        {{- with $photo }}{{ with .Fill "480x600 webp" }}<img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ end }}{{ end }}
+      {{- end }}
+      </span>
+      <span class="member-name">{{ index $m (printf "name_%s" $lang) }}</span>
+      {{- with index $m (printf "role_%s" $lang) }}
+      <span class="member-role">{{ . }}</span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="placeholder" data-placeholder>{{ T "membersPending" }}</p>
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}

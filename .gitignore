@@ -9,3 +9,5 @@ MAINTAINING.md
 # Local tool settings
 .vscode/
 __pycache__/
+node_modules/
+scripts/model/raw.glb

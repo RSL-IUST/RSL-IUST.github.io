@@ -1,0 +1,6 @@
+{{- /* Lab logo, or a placeholder box until params.labLogo is set in hugo.toml. */ -}}
+{{- with site.Params.labLogo -}}
+<img class="logo" src="{{ . | relURL }}" alt="">
+{{- else -}}
+<span class="logo logo-placeholder" aria-hidden="true">{{ T "labLogo" }}</span>
+{{- end -}}

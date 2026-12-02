@@ -1,3 +1,5 @@
+{{- /* Figure numbers start again on every build. The development server keeps page data between builds. */ -}}
+{{- .Store.Delete "figureCount" -}}
 <!doctype html>
 <html lang="{{ site.Language.Locale }}" dir="{{ site.Language.Direction | default "ltr" }}">
 <head>
@@ -10,5 +12,9 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+{{- if .HasShortcode "model3d" }}
+{{- $button := resources.Get "js/model-button.js" | minify | fingerprint }}
+<script src="{{ $button.RelPermalink }}" integrity="{{ $button.Data.Integrity }}" defer></script>
+{{- end }}
 </body>
 </html>

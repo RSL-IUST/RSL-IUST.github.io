@@ -1,12 +1,23 @@
-baseURL = "https://rsl-iust.github.io/"
-title = "RSL-IUST"
+baseURL = "https://rsrl-iust.github.io/"
+title = "RSRL-IUST"
 defaultContentLanguage = "fa"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term", "rss"]
+disableKinds = ["taxonomy", "term"]
+
+# RSS is enabled for the news section only (content/news/_index.*.md).
+[outputs]
+  home = ["html"]
+  section = ["html"]
 
 [params]
-  githubOrg = "https://github.com/RSL-IUST"
+  labShort = "RSRL"
+  # Lab logo: path under static/, e.g. "img/lab-logo.svg". Empty shows a placeholder box.
+  labLogo = ""
+  universityURL = "https://www.iust.ac.ir/"
+  githubOrg = "https://github.com/RSRL-IUST"
+  # LinkedIn page address. Empty shows the name without a link.
+  linkedin = ""
   # Set when the university subdomain exists; pages then point search engines there.
   canonicalBase = ""
   # Farsi typeface under test: "vazirmatn" or "plex-arabic" (see PLAN.md section 6).
@@ -31,6 +42,10 @@ disableKinds = ["taxonomy", "term", "rss"]
       pageRef = "/publications"
       weight = 20
     [[languages.fa.menus.main]]
+      name = "اعضا"
+      pageRef = "/members"
+      weight = 25
+    [[languages.fa.menus.main]]
       name = "اخبار"
       pageRef = "/news"
       weight = 30
@@ -40,17 +55,17 @@ disableKinds = ["taxonomy", "term", "rss"]
       weight = 40
     [[languages.fa.menus.main]]
       name = "GitHub"
-      url = "https://github.com/RSL-IUST"
+      url = "https://github.com/RSRL-IUST"
       weight = 50
 
   [languages.en]
     locale = "en"
     label = "English"
     direction = "ltr"
-    title = "RSL"
+    title = "Robotics and Space Systems Research Lab"
     weight = 2
     [languages.en.params]
-      labName = "RSL"
+      labName = "Robotics and Space Systems Research Lab"
       university = "Iran University of Science and Technology"
     [[languages.en.menus.main]]
       name = "Research"
@@ -61,6 +76,10 @@ disableKinds = ["taxonomy", "term", "rss"]
       pageRef = "/publications"
       weight = 20
     [[languages.en.menus.main]]
+      name = "Members"
+      pageRef = "/members"
+      weight = 25
+    [[languages.en.menus.main]]
       name = "News"
       pageRef = "/news"
       weight = 30
@@ -70,7 +89,7 @@ disableKinds = ["taxonomy", "term", "rss"]
       weight = 40
     [[languages.en.menus.main]]
       name = "GitHub"
-      url = "https://github.com/RSL-IUST"
+      url = "https://github.com/RSRL-IUST"
       weight = 50
 
 [markup.goldmark.renderer]

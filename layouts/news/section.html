@@ -1,5 +1,10 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
+<div class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{- with .OutputFormats.Get "rss" }}
+  <a class="button" href="{{ .RelPermalink }}" type="application/rss+xml">RSS</a>
+  {{- end }}
+</div>
 {{ .Content }}
 {{ partial "news-list.html" .Pages.ByDate.Reverse }}
 {{ end }}

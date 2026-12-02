@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $title := site.Params.labName }}
-{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Params.labName }}{{ end }}
+{{- $title := printf "%s (%s)" site.Params.labName site.Params.labShort }}
+{{- if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Params.labShort }}{{ end }}
 <title>{{ $title }}</title>
 {{- with .Description }}
 <meta name="description" content="{{ . }}">
@@ -13,6 +13,12 @@
 {{- end }}
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- with site.GetPage "/news" }}
+{{- $news := . }}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $news.Title }} | {{ site.Params.labShort }}">
+{{- end }}
 {{- end }}
 {{- if .Params.noindex }}
 <meta name="robots" content="noindex">

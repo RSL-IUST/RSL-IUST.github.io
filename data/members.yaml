@@ -1,0 +1,10 @@
+# Lab members, shown on /members/ in the order written here.
+# When someone leaves, change status to "previous".
+# Entry format:
+# - name_fa: ""
+#   name_en: ""
+#   role_fa: ""
+#   role_en: ""
+#   photo: "file.jpg"     # optional, in assets/img/members/, cropped to 4:5
+#   status: active        # instructor, active or previous
+[]

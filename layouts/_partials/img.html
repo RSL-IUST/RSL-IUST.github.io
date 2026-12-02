@@ -2,14 +2,16 @@
   Responsive image.
   Params (dict): res (image resource, required), alt (string), sizes (string), eager (bool), class (string)
   Raster images: WebP srcset with JPEG fallback, 480/960/1600/2400 px, never upscaled.
-  SVG: served as is.
+  SVG: served as is. Its size is read from the file, so the page does not jump when it loads.
 */ -}}
 {{- $r := .res -}}
 {{- $alt := .alt | default "" -}}
-{{- $sizes := .sizes | default "(min-width: 72rem) 72rem, 100vw" -}}
+{{- $sizes := .sizes | default "(min-width: 84rem) 84rem, 100vw" -}}
 {{- $loading := cond (.eager | default false) "eager" "lazy" -}}
 {{- if eq $r.MediaType.SubType "svg" -}}
-<img src="{{ $r.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with .class }} class="{{ . }}"{{ end }}>
+{{- $w := findRESubmatch `<svg[^>]*\swidth="([0-9]+)` $r.Content 1 -}}
+{{- $h := findRESubmatch `<svg[^>]*\sheight="([0-9]+)` $r.Content 1 -}}
+<img src="{{ $r.RelPermalink }}"{{ if and $w $h }} width="{{ index $w 0 1 }}" height="{{ index $h 0 1 }}"{{ end }} alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with .class }} class="{{ . }}"{{ end }}>
 {{- else -}}
   {{- $widths := slice -}}
   {{- range slice 480 960 1600 2400 -}}{{- if le . $r.Width -}}{{- $widths = $widths | append . -}}{{- end -}}{{- end -}}

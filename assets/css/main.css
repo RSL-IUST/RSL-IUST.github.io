@@ -1,16 +1,16 @@
-/* RSL-IUST site stylesheet.
+/* RSRL-IUST site stylesheet.
    One file for both directions: only logical properties (inline/block), never left/right.
    Colour tokens follow PLAN.md section 6. Dark mode is deferred; tokens are ready for it. */
 
 /* ---------- Fonts (self-hosted) ---------- */
-@font-face { font-family: "Plex Sans RSL"; src: url("{{ "fonts/ibm-plex-sans-latin-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex Sans RSL"; src: url("{{ "fonts/ibm-plex-sans-latin-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Plex Mono RSL"; src: url("{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Plex Mono RSL"; src: url("{{ "fonts/ibm-plex-mono-latin-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Vazirmatn RSL"; src: url("{{ "fonts/vazirmatn-arabic-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Vazirmatn RSL"; src: url("{{ "fonts/vazirmatn-arabic-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Plex Arabic RSL"; src: url("{{ "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Plex Arabic RSL"; src: url("{{ "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Plex Sans RSRL"; src: url("{{ "fonts/ibm-plex-sans-latin-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Sans RSRL"; src: url("{{ "fonts/ibm-plex-sans-latin-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Mono RSRL"; src: url("{{ "fonts/ibm-plex-mono-latin-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Mono RSRL"; src: url("{{ "fonts/ibm-plex-mono-latin-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Vazirmatn RSRL"; src: url("{{ "fonts/vazirmatn-arabic-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Vazirmatn RSRL"; src: url("{{ "fonts/vazirmatn-arabic-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Plex Arabic RSRL"; src: url("{{ "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" | relURL }}") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Plex Arabic RSRL"; src: url("{{ "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2" | relURL }}") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
 
 /* ---------- Tokens ---------- */
 :root {
@@ -23,19 +23,22 @@
   --signal: #F28C38;       /* marks only, never text */
   --link: #242A64;         /* IUST navy, sampled from the colour logo; 13:1 on white */
 
-  --font-latin: "Plex Sans RSL", system-ui, sans-serif;
-  --font-mono: "Plex Mono RSL", ui-monospace, Consolas, monospace;
-  --font-fa: "Vazirmatn RSL";
+  --font-latin: "Plex Sans RSRL", system-ui, sans-serif;
+  --font-mono: "Plex Mono RSRL", ui-monospace, Consolas, monospace;
+  --font-fa: "Vazirmatn RSRL";
 
-  --wrap: 72rem;
+  --logo: clamp(4rem, 2rem + 5vw, 8rem);  /* header logos: 64px on phones, up to 144px on wide screens */
+  --wrap: 84rem;
   --gutter: 1rem;
   --space: 1.5rem;
 }
-.font-plex-arabic { --font-fa: "Plex Arabic RSL"; }
+.font-plex-arabic { --font-fa: "Plex Arabic RSRL"; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* Wide screens: scale text, spacing and page width together (16px to 18px). */
+@media (min-width: 100rem) { html { font-size: 112.5%; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -68,14 +71,25 @@ main.wrap { padding-block-end: 3rem; min-height: 60vh; }
 .skip { position: absolute; inset-inline-start: -999px; }
 .skip:focus { inset-inline-start: var(--gutter); inset-block-start: 0.5rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
 
+.button { display: inline-block; padding: 0.25rem 0.75rem; border: 1px solid var(--link); background: var(--bg); color: var(--link); font: inherit; font-size: 0.9375rem; text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--bg-alt); }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 2rem 0.75rem; }
+.page-head h1 { margin: 0; }
+
 /* ---------- Header ---------- */
 .site-header { border-block-end: 1px solid var(--rule); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
 .brand { display: flex; align-items: center; gap: 0.75rem; color: var(--text); text-decoration: none; }
-.brand-logo { width: 40px; height: auto; }
+.brand { min-width: 0; }
+/* The lab logo and the university logo share one height. */
+.logo { block-size: var(--logo); inline-size: auto; max-inline-size: none; flex: none; }
+.logo-placeholder { inline-size: var(--logo); display: grid; place-items: center; padding: 0.25rem; border: 1px dashed var(--muted); color: var(--muted); font-size: 0.75rem; line-height: 1.4; text-align: center; }
+.uni-link { flex: none; }
+.nav-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.nav-row .lang { padding-block: 0.6rem; flex: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.3; }
-.brand-lab { font-weight: 600; font-size: 1.125rem; }
-.brand-uni { font-size: 0.875rem; color: var(--muted); }
+.brand-lab { font-weight: 600; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.625rem); }
+.brand-uni { font-size: clamp(0.875rem, 0.8rem + 0.25vw, 1.125rem); color: var(--muted); }
 
 .lang { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.75rem; font-size: 0.9375rem; }
 
@@ -88,8 +102,21 @@ main.wrap { padding-block-end: 3rem; min-height: 60vh; }
 /* ---------- Home ---------- */
 .intro { display: grid; gap: var(--space); padding-block: 2rem; border-block-end: 1px solid var(--rule); }
 .intro h1 { margin-block-start: 0; }
-.intro-image { margin: 0; }
-.intro-image figcaption { font-size: 0.875rem; color: var(--muted); margin-block-start: 0.5rem; }
+/* Slideshow: CSS scroll snap. The frame has a fixed ratio, so nothing moves while images load. */
+.slides { min-width: 0; }
+.slides-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.slides-track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide a { display: block; color: var(--text); text-decoration: none; }
+.slide a:focus-visible { outline-offset: -2px; }
+.slide-img { display: block; aspect-ratio: 4 / 3; background: var(--bg-alt); overflow: hidden; }
+.slide-img img { width: 100%; height: 100%; object-fit: cover; }
+.slide-empty { display: grid; place-items: center; height: 100%; border: 1px dashed var(--muted); color: var(--muted); }
+.slide-title { display: block; margin-block-start: 0.5rem; font-weight: 600; }
+.slide a:hover .slide-title { text-decoration: underline; text-underline-offset: 0.2em; }
+.slides-nav { display: flex; align-items: center; gap: 1rem; margin-block-start: 0.75rem; }
+.slides-nav[hidden] { display: none; }
+.slides-count { min-inline-size: 3.5rem; text-align: center; color: var(--muted); }
 @media (min-width: 52rem) {
   .intro { grid-template-columns: 1fr 1.25fr; align-items: start; }
 }
@@ -122,6 +149,17 @@ main.wrap { padding-block-end: 3rem; min-height: 60vh; }
 .fig figcaption { font-size: 0.9375rem; color: var(--muted); margin-block-start: 0.5rem; max-width: 46rem; }
 .fig-num { color: var(--text); font-weight: 600; }
 .placeholder { border: 1px dashed var(--muted); padding: 0.5rem 0.75rem; color: var(--muted); }
+/* 3D model: the poster and the canvas share one frame, so nothing moves when the model appears. */
+.model-frame { position: relative; aspect-ratio: 4 / 3; background: var(--bg-alt); border: 1px solid var(--rule); }
+.model-frame img { width: 100%; height: 100%; object-fit: cover; border: 0; }
+.model-frame canvas { position: absolute; inset: 0; display: block; cursor: grab; }
+.model-frame canvas:active { cursor: grabbing; }
+.model-start { position: absolute; inset-block-end: 1rem; inset-inline: 1rem; inline-size: fit-content; margin-inline: auto; }
+.model-start:disabled { color: var(--muted); border-color: var(--muted); cursor: default; }
+.model-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-block-start: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+.model-bar .button { flex: none; }
+.model-status { margin: 0.5rem 0 0; font-size: 0.9375rem; }
+.model-status:empty, .model-bar[hidden], .model-start[hidden] { display: none; }
 .note { border-inline-start: 3px solid var(--signal); padding: 0.5rem 1rem; background: var(--bg-alt); max-width: 46rem; }
 
 /* ---------- Tables (booktabs style) ---------- */
@@ -149,22 +187,22 @@ tbody th { font-weight: 600; white-space: nowrap; }
 .year { font-family: var(--font-mono); }
 .plain-list li { padding-block: 0.4rem; }
 
-/* ---------- People ---------- */
-.people { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
-.people img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; background: var(--bg-alt); }
-.person-name { display: block; font-weight: 600; margin-block-start: 0.5rem; }
-.person-role { display: block; color: var(--muted); font-size: 0.9375rem; }
+/* ---------- Members ---------- */
+.members { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+.member-photo { display: block; aspect-ratio: 4 / 5; background: var(--bg-alt); }
+.member-photo img { width: 100%; height: 100%; object-fit: cover; }
+.member-name { display: block; font-weight: 600; margin-block-start: 0.5rem; }
+.member-role { display: block; color: var(--muted); font-size: 0.9375rem; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--bg-alt); border-block-start: 1px solid var(--rule); padding-block: 2rem; font-size: 0.9375rem; }
-.footer-grid { display: grid; gap: 1rem 2rem; grid-template-columns: auto 1fr; align-items: start; }
+.footer-grid { display: grid; gap: 1rem 2rem; align-items: start; }
 .footer-grid p { margin: 0; }
+.footer-logos { --logo: 5.5rem; display: flex; gap: 1rem; }
+.link-pending { color: var(--muted); }
 .footer-lab { font-weight: 600; }
-.footer-links { list-style: none; margin: 0; padding: 0; grid-column: 1 / -1; display: flex; gap: 1.5rem; }
-@media (min-width: 40rem) {
-  .footer-grid { grid-template-columns: auto 1fr auto; }
-  .footer-links { grid-column: auto; }
-}
+.footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+@media (min-width: 52rem) { .footer-grid { grid-template-columns: auto 1fr auto; } }
 
 /* ---------- Dev: typeface comparison ---------- */
 .type-compare { display: grid; gap: 2rem; }

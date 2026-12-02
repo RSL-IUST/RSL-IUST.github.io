@@ -10,6 +10,6 @@
 {{- $n := .Page.Store.Get "figureCount" -}}
 {{- $num := cond (eq site.Language.Lang "fa") (partial "fa-digits.html" $n) (string $n) -}}
 <figure class="fig" id="fig-{{ $n }}">
-  {{ partial "img.html" (dict "res" $r "alt" (.Get "alt" | default (.Get "caption"))) }}
+  {{ partial "img.html" (dict "res" $r "alt" (.Get "alt" | default (.Get "caption")) "sizes" "(min-width: 100rem) 52rem, (min-width: 48rem) 46rem, 100vw") }}
   <figcaption><span class="fig-num">{{ T "figure" }} {{ $num }}.</span> {{ .Get "caption" | markdownify }}{{ with .Get "source" }} <a class="fig-src" href="{{ . }}" rel="noopener">{{ T "source" }}</a>{{ end }}</figcaption>
 </figure>

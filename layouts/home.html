@@ -4,14 +4,8 @@
     <h1>{{ site.Params.labName }}</h1>
     {{ .Content }}
   </div>
-  {{- /* image: path of a page bundle + file name, e.g. /research/lenna-mobile-robot + lmr-one-revised.jpg */ -}}
-  {{- $img := false }}
-  {{- with site.GetPage (.Params.imagePage | default "") }}{{ $img = .Resources.Get ($.Params.image | default "") }}{{ end }}
-  {{- with $img }}
-  <figure class="intro-image">
-    {{ partial "img.html" (dict "res" . "alt" $.Params.imageAlt "eager" true "sizes" "(min-width: 72rem) 40rem, 100vw") }}
-    {{- with $.Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
-  </figure>
+  {{- with site.GetPage "/research" }}
+  {{ partial "slideshow.html" .Pages.ByWeight }}
   {{- end }}
 </section>
 

@@ -36,16 +36,20 @@ repos:
 
 ربات متحرک لنا ONE با ROS 1 کار می‌کند. ربات متحرک لنا ۲ همان معماری سطح پایین و برد باردیا را حفظ کرده، با ROS 2 کار می‌کند و یک ماژول دوربین استریو شامل دو حسگر IMX219-83 و یک IMU مدل ICM-20948 دارد.
 
-{{< figure src="lmr-one-revised.jpg" caption="ربات متحرک لنا ONE، نسخه بازطراحی‌شده." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< figure src="lmr-one-revised.jpg" caption="ربات متحرک لنا ONE، نسخه بازطراحی‌شده." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
 
-{{< figure src="exploded.svg" caption="نمای انفجاری نسخه بازطراحی‌شده و اجزای آن." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< model3d src="lenna.glb" poster="lenna-3d.png" caption="مدل سه‌بعدی ربات متحرک لنا ONE." source="https://github.com/RSRL-IUST/LMR-Simulation" >}}
 
-{{< figure src="physical-architecture.svg" caption="معماری فیزیکی: برد سطح بالا، برد سطح پایین، حسگرها و عملگرها." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< model3d src="lenna2.glb" poster="lenna2-3d.png" caption="مدل سه‌بعدی ربات متحرک لنا ۲." >}}
 
-{{< figure src="hierarchical-architecture.png" caption="معماری کنترل سلسله‌مراتبی. برد سطح پایین دینامیک موتورها را تنظیم می‌کند و برد سطح بالا در سطح سرعت کار می‌کند." source="https://github.com/RSL-IUST/Lenna-Mobile-Robot-ONE" >}}
+{{< figure src="exploded.svg" caption="نمای انفجاری نسخه بازطراحی‌شده و اجزای آن." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
 
-{{< figure src="bardia-board.jpg" caption="برد کنترلر سطح پایین باردیا (STM32F407VGT6)." source="https://github.com/RSL-IUST/LMR-MCU-Board" >}}
+{{< figure src="physical-architecture.svg" caption="معماری فیزیکی: برد سطح بالا، برد سطح پایین، حسگرها و عملگرها." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
+
+{{< figure src="hierarchical-architecture.png" caption="معماری کنترل سلسله‌مراتبی. برد سطح پایین دینامیک موتورها را تنظیم می‌کند و برد سطح بالا در سطح سرعت کار می‌کند." source="https://github.com/RSRL-IUST/Lenna-Mobile-Robot-ONE" >}}
+
+{{< figure src="bardia-board.jpg" caption="برد کنترلر سطح پایین باردیا (STM32F407VGT6)." source="https://github.com/RSRL-IUST/LMR-MCU-Board" >}}
 
 {{< figure src="lmr2.jpg" caption="ربات متحرک لنا ۲ با ماژول دوربین استریو." >}}
 
-{{< figure src="urdf-rviz.jpg" caption="مدل ربات (URDF) در RViz." source="https://github.com/RSL-IUST/LMR-Simulation" >}}
+{{< figure src="urdf-rviz.jpg" caption="مدل ربات (URDF) در RViz." source="https://github.com/RSRL-IUST/LMR-Simulation" >}}
